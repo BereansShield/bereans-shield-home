@@ -1,1 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071525">
+<title>Bereans Shield | Official Homepage</title>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(160deg, #071525, #102840, #071525);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #071525;
+  border-bottom: 2px solid #d6a84f;
+  padding: 15px;
+  text-align: center;
+}
+
+header h2 {
+  margin: 0;
+  color: #ffd36a;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+
+header small {
+  color: #ffd36a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 20px 20px;
+}
+
+.logo {
+  width: 180px;
+  max-width: 65%;
+  height: auto;
+  object-fit: contain;
+}
+
+h1 {
+  color: #ffd36a;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #c7d4e5;
+  line-height: 1.6;
+}
+
+.status-banner {
+  max-width: 800px;
+  margin: 10px auto 25px;
+  padding: 14px;
+  background: #132b40;
+  border: 1px solid #d6a84f;
+  border-radius: 10px;
+  color: #ffd36a;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 15px;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.platform {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(145deg, #142e48, #0b1c30);
+  border: 1px solid #8f7138;
+  border-radius: 15px;
+  padding: 22px 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px #00000033;
+}
+
+.platform h2 {
+  color: #ffd36a;
+  font-size: 19px;
+  margin: 12px 0;
+}
+
+.platform p {
+  color: #c7d4e5;
+  font-size: 13px;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.symbol {
+  font-size: 36px;
+}
+
+.available {
+  color: #86efac;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.pending {
+  color: #c7d4e5;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 12px 5px;
+  background: linear-gradient(135deg, #ffd36a, #c69435);
+  color: #071525;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.disabled {
+  background: #23374b;
+  color: #aebaca;
+}
+
+.info {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #8f7138;
+  border-radius: 12px;
+  background: #0b1c30;
+  text-align: center;
+}
+
+.info h2 {
+  color: #ffd36a;
+}
+
+.info p {
+  color: #c7d4e5;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 25px;
+  border-top: 1px solid #8f7138;
+  color: #ffd36a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (min-width: 850px) {
+  .platforms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>BEREANS SHIELD</h2>
+  <small>FAITH • TRUTH • PROTECTION</small>
+</header>
+
+<section class="hero">
+  <img src="bereans-logo.png"
+       class="logo"
+       alt="Official Bereans Shield Logo">
+
+  <h1>Browse with discernment.</h1>
+
+  <p>
+    A connected Christian digital ecosystem
+    built upon Biblical truth, faith,
+    and protection.
+  </p>
+</section>
+
+<main>
+
+<div class="status-banner">
+  PUBLIC TESTING • OPEN DEVELOPMENT
+</div>
+
+<section class="platforms">
+
+  <article class="platform">
+    <div class="symbol">🌐</div>
+    <h2>Browser</h2>
+    <p>
+      A Christian browsing experience
+      designed around Biblical discernment.
+    </p>
+    <div class="pending">IN DEVELOPMENT</div>
+    <span class="button disabled">
+      Testing Coming Soon
+    </span>
+  </article>
+
+  <article class="platform">
+    <div class="symbol">▶</div>
+    <h2>Media</h2>
+    <p>
+      Sermons, hymns, Bible studies,
+      testimonies and Christian programming.
+    </p>
+    <div class="available">PUBLIC PREVIEW</div>
+    <a class="button"
+       href="https://bereans-shield-media.sbwest4082.workers.dev/">
+      Open Media
+    </a>
+  </article>
+
+  <article class="platform">
+    <div class="symbol">👥</div>
+    <h2>Social</h2>
+    <p>
+      A Christian community designed
+      for fellowship and encouragement.
+    </p>
+    <div class="available">PUBLIC PREVIEW</div>
+    <a class="button"
+       href="https://bereans-shield-social.sbwest4082.workers.dev/">
+      Open Social
+    </a>
+  </article>
+
+  <article class="platform">
+    <div class="symbol">📖</div>
+    <h2>Bible Study</h2>
+    <p>
+      King James Bible reading,
+      study resources and personal notes.
+    </p>
+    <div class="pending">LINK PENDING</div>
+    <span class="button disabled">
+      Access Coming Soon
+    </span>
+  </article>
+
+  <article class="platform">
+    <div class="symbol">✉</div>
+    <h2>Bereans Mail</h2>
+    <p>
+      Email services for the
+      Bereans Shield community.
+    </p>
+    <div class="pending">IN DEVELOPMENT</div>
+    <span class="button disabled">
+      Coming Soon
+    </span>
+  </article>
+
+  <article class="platform">
+    <div class="symbol">🎬</div>
+    <h2>Entertainment</h2>
+    <p>
+      Christian and family-friendly
+      entertainment.
+    </p>
+    <div class="pending">PLANNED</div>
+    <span class="button disabled">
+      Coming Soon
+    </span>
+  </article>
+
+</section>
+
+<section class="info">
+  <h2>Our Foundation</h2>
+
+  <p>
+    Bereans Shield is founded upon
+    the King James Bible and Independent
+    Fundamental Baptist principles.
+  </p>
+
+  <p>
+    Our mission is to develop a digital
+    environment that encourages Biblical
+    discernment, Christian fellowship,
+    spiritual growth and responsible
+    technology use.
+  </p>
+
+  <p>
+    <em>
+      "These were more noble than those
+      in Thessalonica, in that they received
+      the word with all readiness of mind,
+      and searched the scriptures daily,
+      whether those things were so."
+    </em>
+  </p>
+
+  <strong style="color:#ffd36a">
+    Acts 17:11 — KJV
+  </strong>
+</section>
+
+<section class="info">
+  <h2>Public Development Testing</h2>
+
+  <p>
+    Bereans Shield is currently under
+    development. Visitors are welcome
+    to explore available public previews.
+  </p>
+
+  <p>
+    Some features may be incomplete
+    or temporarily unavailable.
+    Please do not submit sensitive
+    personal information during testing.
+  </p>
+
+  <p>
+    Feedback and problem reporting
+    will be available soon.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <strong>BEREANS SHIELD</strong>
+  <br>
+  FAITH • TRUTH • PROTECTION
+  <br><br>
+  King James Version
+  <br>
+  Independent Fundamental Baptist
+  <br><br>
+  &copy; 2026 Bereans Shield
+</footer>
+
+</body>
+  </html>
