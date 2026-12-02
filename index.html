@@ -7,297 +7,771 @@
 <title>Bereans Shield | Official Homepage</title>
 
 <style>
+
+:root {
+  --navy: #071525;
+  --panel: #102840;
+  --gold: #ffd36a;
+  --border: #d6a84f;
+  --muted: #c7d4e5;
+  --metallic: linear-gradient(
+    180deg,
+    #fff1b5,
+    #ffd36a 40%,
+    #c28a24 100%
+  );
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 165px;
+}
+
 body {
   margin: 0;
+  background: linear-gradient(
+    160deg,
+    #071525,
+    #102840,
+    #071525
+  );
+  color: white;
   font-family: Arial, sans-serif;
-  background: linear-gradient(160deg, #071525, #102840, #071525);
-  color: #ffffff;
   min-height: 100vh;
+  padding-bottom: 100px;
 }
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #071525;
-  border-bottom: 2px solid #d6a84f;
-  padding: 15px;
-  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #102840,
+    #030b14
+  );
+  border-bottom: 3px solid #d6a84f;
+  padding: 12px;
 }
 
-header h2 {
-  margin: 0;
-  color: #ffd36a;
-  letter-spacing: 2px;
-  font-size: 20px;
-}
-
-header small {
-  color: #ffd36a;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.hero {
-  text-align: center;
-  padding: 35px 20px 20px;
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .logo {
-  width: 180px;
-  max-width: 65%;
+  width: clamp(65px, 19vw, 95px);
   height: auto;
-  object-fit: contain;
+  border-radius: 5px;
 }
 
-h1 {
-  color: #ffd36a;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  color: #c7d4e5;
-  line-height: 1.6;
-}
-
-.status-banner {
-  max-width: 800px;
-  margin: 10px auto 25px;
-  padding: 14px;
-  background: #132b40;
-  border: 1px solid #d6a84f;
-  border-radius: 10px;
-  color: #ffd36a;
+.brand-text {
+  border-left: 1px solid #b8c5d3;
+  padding-left: 10px;
   text-align: center;
-  font-size: 12px;
+}
+
+.brand-text h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(15px, 4.5vw, 27px);
+  margin: 0;
+  color: #f4f5f7;
+  white-space: nowrap;
+}
+
+.brand-text h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 5vw, 32px);
+  letter-spacing: 2px;
+  margin: 2px 0;
+  background: var(--metallic);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  font-size: clamp(7px, 2vw, 10px);
+  letter-spacing: 1.5px;
+  color: #e0e7ef;
+  margin-top: 6px;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  font-size: 15px;
+  border: 2px solid #a8b8c8;
+  border-radius: 9px;
+  background: #0b1c2d;
+  color: white;
+}
+
+.search input::placeholder {
+  color: #a8b8c8;
+}
+
+.gold-button {
+  background: var(--metallic);
+  color: #071525;
   font-weight: bold;
-  letter-spacing: 1px;
+  border: 1px solid #fff0b5;
+  border-radius: 8px;
+  padding: 12px 15px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px #ffffff55;
+}
+
+.categories {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px;
+  background: #081725;
+  scrollbar-width: none;
+}
+
+.categories button {
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    #203b53,
+    #091727
+  );
+  border: 1px solid #a8b8c8;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 9px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: var(--metallic);
+  color: #071525;
+  border-color: #ffd36a;
 }
 
 main {
-  max-width: 1000px;
+  max-width: 1150px;
   margin: auto;
   padding: 15px;
 }
 
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at right,
+      #77552155,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #142e48,
+      #06111e
+    );
+  border: 1px solid #9e803d;
+  border-radius: 14px;
+  padding: 24px 18px;
+}
+
+.hero h2 {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: clamp(27px, 7vw, 44px);
+  margin: 0 0 15px;
+}
+
+.hero p {
+  color: #e0e7ef;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.scripture {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.reference {
+  margin-top: 10px;
+  color: #d9e3ef;
+  font-size: 13px;
+}
+
+.status {
+  text-align: center;
+  border: 1px solid #a78943;
+  border-radius: 9px;
+  background: #132b40;
+  color: var(--gold);
+  padding: 13px;
+  margin: 18px 0;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin: 22px 0 16px;
+}
+
 .platforms {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
 }
 
 .platform {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background: linear-gradient(145deg, #142e48, #0b1c30);
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #18334d,
+    #0a192b
+  );
   border: 1px solid #8f7138;
-  border-radius: 15px;
-  padding: 22px 12px;
+  border-radius: 13px;
   text-align: center;
-  box-shadow: 0 5px 15px #00000033;
+  box-shadow: 0 5px 12px #00000033;
 }
 
-.platform h2 {
-  color: #ffd36a;
-  font-size: 19px;
-  margin: 12px 0;
+.platform-icon {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse,
+    #29465e,
+    #081523
+  );
+  color: var(--gold);
+  border-bottom: 1px solid #8f7138;
+}
+
+.platform-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+.platform-content {
+  padding: 13px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.platform h3 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 3px 0 10px;
 }
 
 .platform p {
-  color: #c7d4e5;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 12px;
   line-height: 1.5;
-  flex-grow: 1;
-}
-
-.symbol {
-  font-size: 36px;
+  flex: 1;
 }
 
 .available {
   color: #86efac;
-  font-size: 11px;
-  margin-bottom: 15px;
+  font-size: 10px;
+  font-weight: bold;
+  margin: 8px 0 12px;
 }
 
 .pending {
-  color: #c7d4e5;
-  font-size: 11px;
-  margin-bottom: 15px;
+  color: #b8c5d3;
+  font-size: 10px;
+  margin: 8px 0 12px;
 }
 
-.button {
+.platform .gold-button {
   display: block;
-  width: 100%;
-  padding: 12px 5px;
-  background: linear-gradient(135deg, #ffd36a, #c69435);
-  color: #071525;
-  border-radius: 8px;
-  text-decoration: none;
   font-size: 12px;
-  font-weight: bold;
+  padding: 11px 5px;
 }
 
 .disabled {
-  background: #23374b;
-  color: #aebaca;
+  background: #23374b !important;
+  color: #aebaca !important;
+  border-color: #526579 !important;
+  cursor: default;
 }
 
 .info {
-  margin-top: 25px;
-  padding: 22px;
+  background: #0b1c2e;
   border: 1px solid #8f7138;
-  border-radius: 12px;
-  background: #0b1c30;
-  text-align: center;
+  border-radius: 13px;
+  padding: 20px;
+  margin-top: 22px;
 }
 
 .info h2 {
-  color: #ffd36a;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  margin-top: 0;
 }
 
 .info p {
-  color: #c7d4e5;
-  line-height: 1.7;
+  color: var(--muted);
   font-size: 14px;
+  line-height: 1.7;
 }
 
 footer {
   text-align: center;
-  padding: 30px 15px;
-  margin-top: 25px;
-  border-top: 1px solid #8f7138;
-  color: #ffd36a;
+  color: var(--gold);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.9;
+  padding: 25px 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  background: linear-gradient(
+    180deg,
+    #142e48,
+    #030b14
+  );
+  border-top: 3px solid #d6a84f;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav button {
+  flex: 1;
+  position: relative;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #ffffff08;
+  color: #dce5ef;
+  padding: 12px 3px 17px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bottom-nav svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  margin: 0 auto 7px;
+}
+
+.bottom-nav button.active {
+  color: var(--gold);
+}
+
+.bottom-nav button.active::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--metallic);
+  box-shadow: 0 0 9px #ffd36a;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 @media (min-width: 850px) {
   .platforms {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .search {
+    max-width: 750px;
+    margin: auto;
+  }
+
+  .categories {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 40px;
   }
 }
+
 </style>
 </head>
 
 <body>
 
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="display:none">
+
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="7"/>
+    <path d="M16 16L22 22"/>
+  </symbol>
+
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="1"/>
+    <rect x="14" y="3" width="7" height="7" rx="1"/>
+    <rect x="3" y="14" width="7" height="7" rx="1"/>
+    <rect x="14" y="14" width="7" height="7" rx="1"/>
+  </symbol>
+
+  <symbol id="i-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <ellipse cx="12" cy="12" rx="4" ry="10"/>
+    <path d="M2 12H22M4 6H20M4 18H20"/>
+  </symbol>
+
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="20" height="16" rx="3"/>
+    <path d="M10 8L16 12L10 16Z"/>
+  </symbol>
+
+  <symbol id="i-users" viewBox="0 0 24 24">
+    <circle cx="9" cy="7" r="4"/>
+    <path d="M2 21V18C2 12 16 12 16 18V21Z"/>
+    <path d="M17 3A4 4 0 0 1 17 11M18 14Q22 15 22 21"/>
+  </symbol>
+
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M12 5Q6 1 2 4V20Q7 17 12 21Q17 17 22 20V4Q18 1 12 5V21"/>
+  </symbol>
+
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="20" height="16" rx="2"/>
+    <path d="M2 5L12 13L22 5"/>
+  </symbol>
+
+  <symbol id="i-film" viewBox="0 0 24 24">
+    <rect x="2" y="3" width="20" height="18" rx="2"/>
+    <path d="M7 3V21M17 3V21M2 9H7M2 15H7M17 9H22M17 15H22"/>
+  </symbol>
+
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 11V17M12 7V7.1"/>
+  </symbol>
+
+</svg>
+
 <header>
-  <h2>BEREANS SHIELD</h2>
-  <small>FAITH • TRUTH • PROTECTION</small>
+
+  <div class="brand">
+
+    <img class="logo"
+         src="bereans-logo.png"
+         alt="Bereans Shield">
+
+    <div class="brand-text">
+      <h1>BEREANS SHIELD</h1>
+      <h2>HOME</h2>
+      <div class="tagline">
+        FAITH • TRUTH • PROTECTION
+      </div>
+    </div>
+
+  </div>
+
+  <form class="search"
+        onsubmit="searchPlatforms(); return false;">
+
+    <input id="searchInput"
+           type="search"
+           aria-label="Search platforms"
+           placeholder="Search Bereans Shield..."
+           oninput="searchPlatforms()">
+
+    <button class="gold-button" type="submit">
+      Search
+    </button>
+
+  </form>
+
 </header>
 
-<section class="hero">
-  <img src="bereans-logo.png"
-       class="logo"
-       alt="Official Bereans Shield Logo">
+<nav class="categories">
 
-  <h1>Browse with discernment.</h1>
+  <button class="active"
+          onclick="filterPlatforms('all',this)">
+    All
+  </button>
 
-  <p>
-    A connected Christian digital ecosystem
-    built upon Biblical truth, faith,
-    and protection.
-  </p>
-</section>
+  <button onclick="filterPlatforms('available',this)">
+    Available
+  </button>
+
+  <button onclick="filterPlatforms('study',this)">
+    Bible Study
+  </button>
+
+  <button onclick="filterPlatforms('community',this)">
+    Community
+  </button>
+
+  <button onclick="filterPlatforms('development',this)">
+    In Development
+  </button>
+
+</nav>
 
 <main>
 
-<div class="status-banner">
+<section class="hero" id="home">
+
+  <h2>Browse with Discernment</h2>
+
+  <p>
+    A connected Christian digital ecosystem
+    dedicated to faith, truth, Biblical teaching
+    and responsible technology use.
+  </p>
+
+  <div class="scripture">
+    "Prove all things; hold fast that
+    which is good."
+  </div>
+
+  <div class="reference">
+    1 Thessalonians 5:21 KJV
+  </div>
+
+</section>
+
+<div class="status">
   PUBLIC TESTING • OPEN DEVELOPMENT
 </div>
 
+<h2 class="section-title" id="platforms">
+  Explore Bereans Shield
+</h2>
+
 <section class="platforms">
 
-  <article class="platform">
-    <div class="symbol">🌐</div>
-    <h2>Browser</h2>
-    <p>
-      A Christian browsing experience
-      designed around Biblical discernment.
-    </p>
-    <div class="pending">IN DEVELOPMENT</div>
-    <span class="button disabled">
-      Testing Coming Soon
-    </span>
+  <article class="platform"
+           data-category="development">
+
+    <div class="platform-icon">
+      <svg><use href="#i-globe"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Browser</h3>
+
+      <p>
+        Christian browsing designed
+        around Biblical discernment.
+      </p>
+
+      <div class="pending">
+        IN DEVELOPMENT
+      </div>
+
+      <span class="gold-button disabled">
+        Coming Soon
+      </span>
+
+    </div>
+
   </article>
 
-  <article class="platform">
-    <div class="symbol">▶</div>
-    <h2>Media</h2>
-    <p>
-      Sermons, hymns, Bible studies,
-      testimonies and Christian programming.
-    </p>
-    <div class="available">PUBLIC PREVIEW</div>
-    <a class="button"
-       href="https://bereans-shield-media.sbwest4082.workers.dev/">
-      Open Media
-    </a>
+  <article class="platform"
+           data-category="available study">
+
+    <div class="platform-icon">
+      <svg><use href="#i-play"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Media Center</h3>
+
+      <p>
+        Sermons, hymns, testimonies
+        and Christian programming.
+      </p>
+
+      <div class="available">
+        PUBLIC PREVIEW
+      </div>
+
+      <a class="gold-button"
+         href="https://bereans-shield-media.sbwest4082.workers.dev/">
+        Open Media Center
+      </a>
+
+    </div>
+
   </article>
 
-  <article class="platform">
-    <div class="symbol">👥</div>
-    <h2>Social</h2>
-    <p>
-      A Christian community designed
-      for fellowship and encouragement.
-    </p>
-    <div class="available">PUBLIC PREVIEW</div>
-    <a class="button"
-       href="https://bereans-shield-social.sbwest4082.workers.dev/">
-      Open Social
-    </a>
+  <article class="platform"
+           data-category="available community">
+
+    <div class="platform-icon">
+      <svg><use href="#i-users"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Social</h3>
+
+      <p>
+        Christian fellowship,
+        encouragement and community.
+      </p>
+
+      <div class="available">
+        PUBLIC DEMONSTRATION
+      </div>
+
+      <a class="gold-button"
+         href="https://bereans-shield-social.sbwest4082.workers.dev/">
+        Open Social
+      </a>
+
+    </div>
+
   </article>
 
-  <article class="platform">
-    <div class="symbol">📖</div>
-    <h2>Bible Study</h2>
-    <p>
-      King James Bible reading,
-      study resources and personal notes.
-    </p>
-    <div class="pending">LINK PENDING</div>
-    <span class="button disabled">
-      Access Coming Soon
-    </span>
+  <article class="platform"
+           data-category="study development">
+
+    <div class="platform-icon">
+      <svg><use href="#i-book"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Bible Study</h3>
+
+      <p>
+        King James Bible reading,
+        study resources and personal notes.
+      </p>
+
+      <div class="pending">
+        LINK PENDING
+      </div>
+
+      <span class="gold-button disabled">
+        Coming Soon
+      </span>
+
+    </div>
+
   </article>
 
-  <article class="platform">
-    <div class="symbol">✉</div>
-    <h2>Bereans Mail</h2>
-    <p>
-      Email services for the
-      Bereans Shield community.
-    </p>
-    <div class="pending">IN DEVELOPMENT</div>
-    <span class="button disabled">
-      Coming Soon
-    </span>
+  <article class="platform"
+           data-category="community development">
+
+    <div class="platform-icon">
+      <svg><use href="#i-mail"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Bereans Mail</h3>
+
+      <p>
+        Email services for the
+        Bereans Shield community.
+      </p>
+
+      <div class="pending">
+        IN DEVELOPMENT
+      </div>
+
+      <span class="gold-button disabled">
+        Coming Soon
+      </span>
+
+    </div>
+
   </article>
 
-  <article class="platform">
-    <div class="symbol">🎬</div>
-    <h2>Entertainment</h2>
-    <p>
-      Christian and family-friendly
-      entertainment.
-    </p>
-    <div class="pending">PLANNED</div>
-    <span class="button disabled">
-      Coming Soon
-    </span>
+  <article class="platform"
+           data-category="development">
+
+    <div class="platform-icon">
+      <svg><use href="#i-film"/></svg>
+    </div>
+
+    <div class="platform-content">
+
+      <h3>Entertainment</h3>
+
+      <p>
+        Christian and family-friendly
+        entertainment.
+      </p>
+
+      <div class="pending">
+        PLANNED
+      </div>
+
+      <span class="gold-button disabled">
+        Coming Soon
+      </span>
+
+    </div>
+
   </article>
 
 </section>
 
-<section class="info">
+<p id="noResults" hidden>
+  No matching platforms found.
+</p>
+
+<section class="info" id="about">
+
   <h2>Our Foundation</h2>
 
   <p>
@@ -307,35 +781,34 @@ footer {
   </p>
 
   <p>
-    Our mission is to develop a digital
-    environment that encourages Biblical
+    Our mission is to encourage Biblical
     discernment, Christian fellowship,
     spiritual growth and responsible
     technology use.
   </p>
 
-  <p>
-    <em>
-      "These were more noble than those
-      in Thessalonica, in that they received
-      the word with all readiness of mind,
-      and searched the scriptures daily,
-      whether those things were so."
-    </em>
-  </p>
+  <div class="scripture">
+    "These were more noble than those
+    in Thessalonica, in that they received
+    the word with all readiness of mind,
+    and searched the scriptures daily,
+    whether those things were so."
+  </div>
 
-  <strong style="color:#ffd36a">
-    Acts 17:11 — KJV
-  </strong>
+  <div class="reference">
+    Acts 17:11 KJV
+  </div>
+
 </section>
 
-<section class="info">
+<section class="info" id="testing">
+
   <h2>Public Development Testing</h2>
 
   <p>
-    Bereans Shield is currently under
-    development. Visitors are welcome
-    to explore available public previews.
+    Visitors are welcome to explore
+    available Bereans Shield demonstrations
+    during development.
   </p>
 
   <p>
@@ -346,15 +819,23 @@ footer {
   </p>
 
   <p>
+    Real member registration and
+    private community features will
+    be enabled after security testing
+    and approval.
+  </p>
+
+  <p>
     Feedback and problem reporting
     will be available soon.
   </p>
+
 </section>
 
-</main>
-
 <footer>
+
   <strong>BEREANS SHIELD</strong>
+
   <br>
   FAITH • TRUTH • PROTECTION
   <br><br>
@@ -363,7 +844,129 @@ footer {
   Independent Fundamental Baptist
   <br><br>
   &copy; 2026 Bereans Shield
+
 </footer>
+
+</main>
+
+<nav class="bottom-nav">
+
+  <button class="active"
+          onclick="navigate('home',this)">
+
+    <svg><use href="#i-home"/></svg>
+    Home
+
+  </button>
+
+  <button onclick="navigate('platforms',this)">
+
+    <svg><use href="#i-grid"/></svg>
+    Platforms
+
+  </button>
+
+  <button onclick="navigate('about',this)">
+
+    <svg><use href="#i-book"/></svg>
+    About
+
+  </button>
+
+  <button onclick="navigate('testing',this)">
+
+    <svg><use href="#i-info"/></svg>
+    Testing
+
+  </button>
+
+</nav>
+
+<script>
+
+let currentCategory = "all";
+
+function searchPlatforms() {
+
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  let visible = 0;
+
+  document
+    .querySelectorAll(".platform")
+    .forEach(card => {
+
+      const matchesSearch = card
+        .textContent.toLowerCase()
+        .includes(query);
+
+      const matchesCategory =
+        currentCategory === "all" ||
+        card.dataset.category
+          .split(" ")
+          .includes(currentCategory);
+
+      card.hidden =
+        !(matchesSearch && matchesCategory);
+
+      if (!card.hidden) visible++;
+
+    });
+
+  document
+    .getElementById("noResults")
+    .hidden = visible !== 0;
+
+}
+
+function filterPlatforms(category,button) {
+
+  currentCategory = category;
+
+  document
+    .querySelectorAll(".categories button")
+    .forEach(item => {
+      item.classList.remove("active");
+    });
+
+  button.classList.add("active");
+
+  searchPlatforms();
+
+}
+
+function navigate(section,button) {
+
+  document
+    .querySelectorAll(".bottom-nav button")
+    .forEach(item => {
+      item.classList.remove("active");
+    });
+
+  button.classList.add("active");
+
+  if (section === "home") {
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  } else {
+
+    document
+      .getElementById(section)
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+
+  }
+
+}
+
+</script>
 
 </body>
   </html>
