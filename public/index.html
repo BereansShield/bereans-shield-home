@@ -440,6 +440,130 @@ svg {
 }
 
 </style>
+<style id="bsAuthStyles">
+#bsAccountBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 10px;
+  max-width: 750px;
+}
+
+#bsAccountStatus {
+  color: #ffd36a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+#bsAccountBar .gold-button {
+  padding: 7px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#bsAccountBar .gold-button:hover {
+  background: #fff0a6;
+  color: #071525;
+}
+
+#bsAccountBar [hidden] {
+  display: none !important;
+}
+
+#bsAccountBar button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+</style>
+<style id="bsLoginStyles">
+
+#bsLoginDialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  background: linear-gradient(135deg, #102840, #071525);
+  color: white;
+  border: 2px solid #ffd36a;
+  border-radius: 16px;
+  box-shadow: 0 12px 45px #00000088;
+}
+
+#bsLoginDialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#bsLoginTitle {
+  color: #ffd36a;
+  text-align: center;
+  margin: 0 0 10px;
+  font-size: 26px;
+}
+
+#bsLoginDialog p {
+  text-align: center;
+  color: #d6e0eb;
+  margin-bottom: 22px;
+}
+
+#bsLoginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#bsLoginForm label {
+  color: #ffd36a;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#bsLoginForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #081725;
+  color: white;
+  border: 1px solid #8f7138;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#bsLoginForm input:focus {
+  outline: 2px solid #ffd36a;
+  outline-offset: 2px;
+}
+
+#bsLoginMessage {
+  color: #ffd36a;
+  font-size: 13px;
+  text-align: center;
+  min-height: 18px;
+}
+
+#bsLoginCancel {
+  padding: 11px;
+  background: transparent;
+  color: #ffd36a;
+  border: 1px solid #8f7138;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#bsLoginCancel:hover {
+  background: #23374b;
+}
+
+#bsLoginForm button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+</style>
 </head>
 
 <body>
@@ -519,7 +643,22 @@ svg {
 
   </div>
 
-  <form class="search"
+    <div id="bsAccountBar" aria-label="Account controls">
+    <span id="bsAccountStatus" role="status">
+      Checking session...
+    </span>
+
+    <button id="bsSignIn" class="gold-button"
+            type="button" hidden>
+      Sign In
+    </button>
+
+    <button id="bsSignOut" class="gold-button"
+            type="button" hidden>
+      Sign Out
+    </button>
+  </div>
+<form class="search"
         onsubmit="searchPlatforms(); return false;">
 
     <input id="searchInput"
@@ -971,5 +1110,217 @@ function navigate(section,button) {
 
 </script>
 
+<dialog id="bsLoginDialog" aria-labelledby="bsLoginTitle">
+
+  <h2 id="bsLoginTitle">Sign In</h2>
+
+  <p>Welcome to Bereans Shield</p>
+
+  <form id="bsLoginForm">
+
+    <label for="bsLoginEmail">Email address</label>
+    <input id="bsLoginEmail"
+           type="email"
+           autocomplete="username"
+           maxlength="254"
+           required>
+
+    <label for="bsLoginPassword">Password</label>
+    <input id="bsLoginPassword"
+           type="password"
+           autocomplete="current-password"
+           minlength="12"
+           maxlength="128"
+           required>
+
+    <div id="bsLoginMessage"
+         role="status"
+         aria-live="polite"></div>
+
+    <button id="bsLoginSubmit"
+            class="gold-button"
+            type="submit">
+      Sign In
+    </button>
+
+    <button id="bsLoginCancel"
+            type="button">
+      Cancel
+    </button>
+
+  </form>
+
+</dialog>
+<script id="bsAuthScript">
+(() => {
+  "use strict";
+
+  const status = document.getElementById("bsAccountStatus");
+  const signIn = document.getElementById("bsSignIn");
+  const signOut = document.getElementById("bsSignOut");
+  const dialog = document.getElementById("bsLoginDialog");
+  const form = document.getElementById("bsLoginForm");
+  const email = document.getElementById("bsLoginEmail");
+  const password = document.getElementById("bsLoginPassword");
+  const message = document.getElementById("bsLoginMessage");
+  const submit = document.getElementById("bsLoginSubmit");
+  const cancel = document.getElementById("bsLoginCancel");
+
+  let busy = false;
+
+  form.method = "post";
+
+  function showSignedOut() {
+    status.textContent = "Welcome, Guest";
+    signIn.hidden = false;
+    signOut.hidden = true;
+  }
+
+  function showSignedIn(account) {
+    status.textContent = account.display_name || "Signed In";
+    signIn.hidden = true;
+    signOut.hidden = false;
+  }
+
+  async function checkSession() {
+    try {
+      const response = await fetch("/api/auth/session", {
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+
+      if (response.status === 401) {
+        const result = await response.json();
+
+        if (result.authenticated === false) {
+          showSignedOut();
+          return;
+        }
+
+        throw new Error("Session authorization unavailable");
+      }
+
+      if (!response.ok) {
+        throw new Error("Session unavailable");
+      }
+
+      const result = await response.json();
+
+      if (result.authenticated === true) {
+        showSignedIn(result);
+      } else {
+        showSignedOut();
+      }
+    } catch (error) {
+      status.textContent = "Session unavailable. Refresh to retry.";
+      signIn.hidden = true;
+      signOut.hidden = true;
+    }
+  }
+
+  signIn.addEventListener("click", () => {
+    if (busy) return;
+    form.reset();
+    message.textContent = "";
+    dialog.showModal();
+    email.focus();
+  });
+
+  cancel.addEventListener("click", () => {
+    if (!busy) dialog.close();
+  });
+
+  dialog.addEventListener("cancel", event => {
+    if (busy) event.preventDefault();
+  });
+
+  dialog.addEventListener("close", () => {
+    password.value = "";
+    message.textContent = "";
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    busy = true;
+    submit.disabled = true;
+    cancel.disabled = true;
+    message.textContent = "Signing in...";
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email.value.trim(),
+          password: password.value
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.authenticated === true) {
+        form.reset();
+        dialog.close();
+        await checkSession();
+      } else if (response.status === 429) {
+        message.textContent =
+          "Too many sign-in attempts. Please try again later.";
+      } else if (response.status === 401) {
+        message.textContent =
+          "Incorrect email or password.";
+      } else {
+        message.textContent =
+          "Sign-in temporarily unavailable.";
+      }
+    } catch {
+      message.textContent =
+        "Unable to connect. Please try again.";
+    } finally {
+      password.value = "";
+      submit.disabled = false;
+      cancel.disabled = false;
+      busy = false;
+    }
+  });
+
+  signOut.addEventListener("click", async () => {
+    if (busy) return;
+
+    busy = true;
+    signOut.disabled = true;
+    status.textContent = "Signing out...";
+
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin"
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.authenticated === false) {
+        showSignedOut();
+      } else {
+        status.textContent =
+          "Sign-out could not be confirmed. Refresh to retry.";
+      }
+    } catch {
+      status.textContent =
+        "Sign-out could not be confirmed. Please retry.";
+    } finally {
+      signOut.disabled = false;
+      busy = false;
+    }
+  });
+
+  checkSession();
+})();
+</script>
 </body>
   </html>
