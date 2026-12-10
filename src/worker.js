@@ -1,4 +1,4 @@
-﻿
+
 const AUTH_URL =
   "https://bereans-shield-auth-preview.sbwest4082.workers.dev";
 
@@ -138,6 +138,23 @@ export default {
           }, 503);
         }
 
+
+        if (!env.LOGIN_RATE_LIMITER) {
+          return json({
+            message: "Authentication unavailable."
+          }, 503);
+        }
+
+        const { success } =
+          await env.LOGIN_RATE_LIMITER.limit({
+            key: "login:" + clientIP
+          });
+
+        if (!success) {
+          return json({
+            message: "Too many attempts. Try again later."
+          }, 429);
+        }
 
         const contentType =
           request.headers.get("Content-Type") || "";
